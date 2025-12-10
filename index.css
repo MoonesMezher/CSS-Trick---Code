@@ -1,0 +1,53 @@
+.card {
+    background-color: black;
+    width: 300px;
+    height: 300px;
+    border-radius: 10px;
+    padding: 10px;
+    position: relative;
+    margin: 2rem auto;
+}
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 105%;
+    height: 105%;
+    background-image: linear-gradient(var(--angle), red, blue, green, yellow);
+    border-radius: 10px;
+    z-index: -1;
+    animation: spin1 3s infinite linear;
+    filter: blur(0.3rem);
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 110%;
+    height: 110%;
+    background-image: linear-gradient(calc(-1 * var(--angle)), red, blue, green, yellow);
+    border-radius: 10px;
+    z-index: -2;
+    animation: spin1 3s infinite linear;
+    filter: blur(0.3rem);
+}
+
+@keyframes spin1 {
+    from {
+        --angle: 0deg;
+    } to {
+        --angle: 360deg;
+    }
+}
